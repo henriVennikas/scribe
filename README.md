@@ -2,6 +2,10 @@
 
 Generate paired Blender renders of scribed, coated carbon steel plates and calculate the mean corrosion extent from the original steel opening. Each specimen has a known geometry, a scalar reference in millimetres and 17 feature maps. The same cut and plate appear in both views, with small differences in placement under the simulated scanner.
 
+![Scribed plate before corrosion, the same plate after corrosion, and the same corrosion geometry on white paint](docs/examples/346163-plates.png)
+
+**Seed `346163` · Mean corrosion extent 4.587 mm.** The first two renders use a charcoal topcoat to make the scribe and corrosion easier to see. The right-hand render shows the original white coating from the published plan. Both after views share the same corrosion geometry.
+
 The ten [generation plans](plans) reproduce the specimens in [Synthetic Image Dataset for Measuring Corrosion Around Scribes on Coated Carbon Steel](https://doi.org/10.5281/zenodo.25398336). The Zenodo release provides the original 20,000 RGB images and scalar references. Use this repository to inspect the geometry, generate additional labels or change the experiment.
 
 ## Reproduce one plate
@@ -26,6 +30,8 @@ Install Blender separately. The reference environment uses Blender 5.1.2 with Cy
 ```sh
 python -m scribe --seed 342742 --output output
 ```
+
+To render the white plate shown at the top of this page, run `python -m scribe --seed 346163 --output output`.
 
 The default device is the CPU. The published renders used Apple Metal. To select Metal on macOS, run
 
@@ -74,6 +80,19 @@ mean lateral extent = (footprint area − original steel opening area) / (2 × s
 seed 342742         = (113.61783 mm² − 100.23783 mm²) / (2 × 111.5 mm)
                     = 0.060 mm
 ```
+
+![Close-up of the scribe before and after corrosion, with the original steel opening in navy, measured lateral spread in blue and excluded ends in orange](docs/examples/346163-measurement.png)
+
+For seed `346163`, the blue region covers 1,012.8096 mm² between the endpoints of the 110.4 mm scribe. Dividing by twice that length gives **4.587 mm**. The orange tips lie outside the evaluation interval.
+
+<details>
+<summary>How the corrosion width varies along this scribe</summary>
+
+![Local corrosion extent on the left and right sides narrows near the middle and widens towards both ends. The dashed line marks the 4.587 mm mean.](docs/examples/346163-width-field.png)
+
+Each colour strip shows the distance from one original steel edge to the corrosion front at each position. The curves below show the same distances in millimetres. The dashed line is the mean over both sides and the full evaluated length.
+
+</details>
 
 The generator samples the two edges at 20 µm intervals and joins successive integer coordinates with straight segments. Shared broad variations and separate fine perturbations determine the shape. The area calculation uses the integer shoelace sum and checks it against the integral of the two piecewise-linear edge advances. Both must recover the target. A zero value permits oxidation within the original steel opening.
 
