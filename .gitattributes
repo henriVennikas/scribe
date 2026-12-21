@@ -1,0 +1,6 @@
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+plans/*.csv -text whitespace=cr-at-eol
+*.blend binary
+*.png binary

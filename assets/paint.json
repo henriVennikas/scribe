@@ -1,0 +1,21 @@
+{
+  "Principled BSDF": {
+    "inputs": {
+      "IOR": 1.2999999523162842,
+      "Roughness": 1.0,
+      "Transmission Weight": 0.0,
+      "Specular IOR Level": 0.5
+    }
+  },
+  "Math.005": {
+    "inputs": {
+      "Value": 0.25
+    }
+  },
+  "Displacement": {
+    "inputs": {
+      "Scale": 0.05000000074505806,
+      "Midlevel": 0.02500000037252903
+    }
+  }
+}
